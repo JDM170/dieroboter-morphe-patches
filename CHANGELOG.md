@@ -1,3 +1,13 @@
+## [1.7.0](https://github.com/JDM170/dieroboter-morphe-patches/compare/v1.6.1...v1.7.0) (2026-12-09)
+
+### Bug Fixes
+
+* add morphe.patches.library dependency ([8a66e5e](https://github.com/JDM170/dieroboter-morphe-patches/commit/8a66e5eecdc0584501f67cc971af553a15c06fca))
+
+### New Features
+
+* Add 2 universal patches ([ef41b52](https://github.com/JDM170/dieroboter-morphe-patches/commit/ef41b52b5f94513a64b9ab08a2a2a48eda108fab))
+
 ## [1.6.1](https://github.com/dieroboter/morphe-patches/compare/v1.6.0...v1.6.1) (2026-12-07)
 
 ### Updated App Support

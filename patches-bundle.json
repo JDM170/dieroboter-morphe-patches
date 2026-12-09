@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T22:46:29",
-  "description": "## [1.6.1](https://github.com/dieroboter/morphe-patches/compare/v1.6.0...v1.6.1) (2026-12-07)\n\n### Updated App Support\n\n* support WiFi FTP Server 2.4.2 ([bbc6ad8](https://github.com/dieroboter/morphe-patches/commit/bbc6ad89edcbc00f12d28a0352d8f9aab3a78694))",
-  "download_url": "https://github.com/dieroboter/morphe-patches/releases/download/v1.6.1/patches-1.6.1.mpp",
+  "created_at": "2026-12-09T13:57:14",
+  "description": "## [1.7.0](https://github.com/JDM170/dieroboter-morphe-patches/compare/v1.6.1...v1.7.0) (2026-12-09)\n\n### Bug Fixes\n\n* add morphe.patches.library dependency ([8a66e5e](https://github.com/JDM170/dieroboter-morphe-patches/commit/8a66e5eecdc0584501f67cc971af553a15c06fca))\n\n### New Features\n\n* Add 2 universal patches ([ef41b52](https://github.com/JDM170/dieroboter-morphe-patches/commit/ef41b52b5f94513a64b9ab08a2a2a48eda108fab))",
+  "download_url": "https://github.com/JDM170/dieroboter-morphe-patches/releases/download/v1.7.0/patches-1.7.0.mpp",
   "signature_download_url": "",
-  "version": "1.6.1"
+  "version": "1.7.0"
 }
