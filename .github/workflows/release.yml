@@ -3,6 +3,8 @@ name: Release
 on:
   workflow_dispatch:
   push:
+    branches:
+      - universal
 
 jobs:
   release:
@@ -17,6 +19,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: universal
           fetch-depth: 0
 
       - name: Setup Java
@@ -35,10 +38,14 @@ jobs:
         run: npm install
 
       # Semantic release runs its own Gradle build command.
-      # Only dev and main branch will generate a release as specified by .releaserc
+      # Only the universal branch generates a release. This override also
+      # protects against .releaserc listing main/dev as release branches.
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
         id: release
+        with:
+          branches: |
+            [ 'universal' ]
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -50,7 +57,8 @@ jobs:
           subject-path: patches/build/libs/patches-*.mpp
 
       # Always verify compilation when semantic-release did not publish a release.
-      # This covers non-main/dev branches, chore commits, docs commits, etc.
+      # This covers chore/docs commits, commits that don't trigger a release, and
+      # manual workflow_dispatch runs where nothing new was merged into universal.
       - name: Verify project compiles
         if: steps.release.outputs.new_release_published != 'true'
         env:

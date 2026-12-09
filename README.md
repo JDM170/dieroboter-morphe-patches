@@ -193,6 +193,13 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 <!-- PATCHES_END -->
 
+### Universal patches
+
+This bundle also includes these optional patches, ported from Morphe:
+
+- **Disable Play Store updates** sets the manifest version code to Android's maximum while preserving the original version code for in-app checks. It does not work with root mounting and may cause issues with some apps.
+- **Change installer source** spoofs the installer source (Google Play by default), with options for Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, and Xiaomi GetApps.
+
 ### Building locally
 
 - Run `./gradlew buildAndroid`
