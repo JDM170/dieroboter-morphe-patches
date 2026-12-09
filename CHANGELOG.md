@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/JDM170/dieroboter-morphe-patches/compare/v1.7.0...v1.7.1) (2026-12-09)
+
+### Bug Fixes
+
+* set universal patches default = false to avoid warning ([5e7e3cd](https://github.com/JDM170/dieroboter-morphe-patches/commit/5e7e3cd667e3b93d4b2138881278ce009fa1e55b))
+
 ## [1.7.0](https://github.com/JDM170/dieroboter-morphe-patches/compare/v1.6.1...v1.7.0) (2026-12-09)
 
 ### Bug Fixes

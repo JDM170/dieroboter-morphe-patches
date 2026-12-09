@@ -15,7 +15,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## Patches list
 
 <!-- PATCHES_START -->
-> **[v1.7.0](https://github.com/JDM170/dieroboter-morphe-patches/releases/tag/v1.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`universal`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total
+> **[v1.7.1](https://github.com/JDM170/dieroboter-morphe-patches/releases/tag/v1.7.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`universal`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total
 <details>
 <summary>File Manager&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
