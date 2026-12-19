@@ -1,3 +1,27 @@
+## [1.7.2](https://github.com/JDM170/dieroboter-morphe-patches/compare/v1.7.1...v1.7.2) (2026-12-19)
+
+### Bug Fixes
+
+* address RateUsPreference receiver as p0 in GIF Maker rate patch ([94826d0](https://github.com/JDM170/dieroboter-morphe-patches/commit/94826d02c300dd43a30275d18d68f5e354887e2f))
+* avoid duplicate Crashlytics meta-data and assert wrapper anchors in WiFi FTP Server ([2de4fba](https://github.com/JDM170/dieroboter-morphe-patches/commit/2de4fba3baa2d792e02d49369c135b1f9a6606ca))
+* check both play button coordinates in Flappy Bird keyboard patch ([9e0be25](https://github.com/JDM170/dieroboter-morphe-patches/commit/9e0be25ffdcb60e996c74f7cb9dfc4cebbca6a4e))
+* cover AdManager interstitial load in Solitaire ads patch ([925027d](https://github.com/JDM170/dieroboter-morphe-patches/commit/925027d241c89595b2fd39c3d84f01c0c21b68fd))
+* declare ads patch dependency in Flappy Bird modernize patch ([e572a5f](https://github.com/JDM170/dieroboter-morphe-patches/commit/e572a5f6a7e9e8d3419286d567a471aa2b34ab3b))
+* drop non-public isActive call in Flappy Bird audio gain ([a3b7978](https://github.com/JDM170/dieroboter-morphe-patches/commit/a3b7978a9709840a313d4bae9a2bc65a3d52957d))
+* guard Flappy Bird SoundPool creation below API 21 ([7366447](https://github.com/JDM170/dieroboter-morphe-patches/commit/73664470c48729d4c78ab4ef3fe43b38c2281668))
+* list all supported apps in bundle description ([4383f82](https://github.com/JDM170/dieroboter-morphe-patches/commit/4383f824d436ed48497d634727abaadf48ebb603))
+* reset rendering state on Flappy Bird relaunch ([0cfcd4e](https://github.com/JDM170/dieroboter-morphe-patches/commit/0cfcd4e17d3eaa4795efbe598af990edd71617c2))
+* resolve setEnabled constant from the call in Geometry Dash Meltdown, Geometry Dash SubZero and Geometry Dash World ([d9b561f](https://github.com/JDM170/dieroboter-morphe-patches/commit/d9b561f9dbba4c56632355d8bd8428b793ec06b7))
+* strip Amazon Privacy Pass permission in WiFi FTP Server ([b9a2262](https://github.com/JDM170/dieroboter-morphe-patches/commit/b9a2262b9a1d5d4e3534496e186d45344f74fd08))
+* update existing ic_launcher_background color in Flappy Bird and WiFi FTP Server ([3e5f882](https://github.com/JDM170/dieroboter-morphe-patches/commit/3e5f88268eec8ddf1899d97202484a9e9707f05e))
+* use range invoke for volume scaling in Flappy Bird ([6609f68](https://github.com/JDM170/dieroboter-morphe-patches/commit/6609f68c0ba5d7d0b7e4e0c7effc976cab778527))
+* use window size in multi-window and guard getRealMetrics in Flappy Bird layout ([4d2b7f5](https://github.com/JDM170/dieroboter-morphe-patches/commit/4d2b7f5fd9d2201040cdeedbba4b63868dcc77af))
+
+### Updated App Support
+
+* support Solitaire 6.0 ([4c4770f](https://github.com/JDM170/dieroboter-morphe-patches/commit/4c4770f5a9ed7939d8c30e0425cebe3fad44366f))
+* support WiFi FTP Server 2.4.3 ([79f305b](https://github.com/JDM170/dieroboter-morphe-patches/commit/79f305b9eaaf43c552b6397f6ba1d9389176a992))
+
 ## [1.7.1](https://github.com/JDM170/dieroboter-morphe-patches/compare/v1.7.0...v1.7.1) (2026-12-09)
 
 ### Bug Fixes
