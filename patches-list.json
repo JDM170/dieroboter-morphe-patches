@@ -275,7 +275,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -439,7 +439,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -491,7 +491,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.9",
+              "version": "6.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -530,7 +530,7 @@
     },
     {
       "name": "Disable analytics and tracking",
-      "description": "Disables AppsFlyer (session start and event logging), Facebook AppEvents (activation, events, purchases, user data) and DoodleBI, the game's own reporting layer and its only Firebase Analytics consumer. No usage or ad-revenue events leave the device through these channels.",
+      "description": "Disables AppsFlyer (session start and event logging), Facebook AppEvents (activation, events, purchases, user data) and DoodleBI, the game's own reporting layer. No usage or ad-revenue events leave the device through these channels.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -543,7 +543,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.9",
+              "version": "6.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -647,7 +647,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -777,7 +777,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -881,7 +881,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -959,7 +959,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1011,7 +1011,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.9",
+              "version": "6.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1063,7 +1063,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1206,7 +1206,7 @@
     },
     {
       "name": "Strip ad tracking permissions and app ID",
-      "description": "Removes the AdMob application ID, the MobileAds initialization provider and the ad identifier permissions (AD_ID and Ad Services) from the manifest. Requires 'Remove banner ads'.",
+      "description": "Removes the AdMob application ID, the MobileAds initialization provider, the ad identifier permissions (AD_ID and Ad Services) and the Amazon Privacy Pass attestation permission and library from the manifest. Requires 'Remove banner ads'.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1219,7 +1219,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "2.4.2",
+              "version": "2.4.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
