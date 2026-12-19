@@ -142,7 +142,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 **Supported versions:**
 
-| 26.10 |
+| 26.12 |
 | :---: |
 
 | Patch | Description | Options |

@@ -1089,7 +1089,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.10",
+              "version": "26.12",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1271,7 +1271,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.10",
+              "version": "26.12",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
