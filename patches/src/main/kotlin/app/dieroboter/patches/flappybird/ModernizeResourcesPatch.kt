@@ -129,8 +129,8 @@ val modernizeResourcesPatch = resourcePatch(
         // AppTheme: fullscreen, as in the port's styles.xml. The port also sets
         // android:windowLayoutInDisplayCutoutMode in the theme, but the resource
         // coder cannot encode that API-28 attribute name into this app's table.
-        // It is redundant here: the same shortEdges mode is set by the manifest
-        // activity attribute and again at runtime in GameActivity.onCreate.
+        // It is redundant here: the same shortEdges mode is set at runtime
+        // in GameActivity.onCreate (the manifest attribute is omitted above).
         document("res/values/styles.xml").use { document ->
             val styles = document.getElementsByTagName("style")
             val appTheme = (0 until styles.length)
@@ -174,11 +174,10 @@ val modernizeResourcesPatch = resourcePatch(
         }
         stripSigninStrings("res/values/strings.xml")
         LOCALE_DIRS.forEach { dir ->
-            try {
-                stripSigninStrings("res/$dir/strings.xml")
-            } catch (_: Exception) {
-                // Locale not present in this build's decoded resources; nothing to strip.
-            }
+            // Locale not present in this build's decoded resources: nothing
+            // to strip. A present file that fails to parse still throws.
+            val path = "res/$dir/strings.xml"
+            if (get(path).exists()) stripSigninStrings(path)
         }
 
         // Adaptive icon files from the port. This patcher line has no

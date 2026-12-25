@@ -117,7 +117,8 @@ private fun MutableMethod.replaceAddLit16WithField(literal: Int, fieldRef: Strin
 private fun MutableMethod.deletePipeOffsetBlock() {
     val instrs = implementation!!.instructions
     val start = instrs.indices.firstOrNull { i ->
-        instrs[i].refString() == "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" &&
+        i + 3 < instrs.size &&
+            instrs[i].refString() == "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" &&
             instrs[i + 1].refString() == "Lcom/dotgears/f;->d:I" &&
             instrs[i + 2].opcode == Opcode.ADD_INT_2ADDR &&
             instrs[i + 3].opcode == Opcode.ADD_INT_LIT8
@@ -133,7 +134,8 @@ private fun MutableMethod.deletePipeOffsetBlock() {
 private fun MutableMethod.replacePipeSetupWithFlags(fieldRef: String, span: Int) {
     val instrs = implementation!!.instructions
     val start = instrs.indices.firstOrNull { i ->
-        instrs[i].refString() == fieldRef &&
+        i + span - 1 < instrs.size &&
+            instrs[i].refString() == fieldRef &&
             instrs[i + span - 1].refString() == "Lcom/dotgears/f;->a(II)V"
     } ?: throw PatchException("Pipe setup span not found in $definingClass->$name")
     removeInstructions(start, span)
@@ -448,7 +450,8 @@ private const val SETUP_BLOCK = """
  *   constant the port baked for 640 becomes a read of a derived value of
  *   that height (see ADAPTIVE_COMPUTE_BLOCK), so the game adapts to any
  *   screen from 4:3 up through tall phones with no letterbox bars, while a
- *   20:9 screen gets exactly the port's 640 layout and a 16:9 screen gets
+ *   20:9 screen gets the 560-capped layout (not the port's 640) and a
+ *   16:9 screen gets
  *   exactly the stock layout.
  * - On screens shorter than the stock 512 height, the background draw
  *   crops sky off the top of its texture instead of scaling the whole
@@ -521,6 +524,12 @@ val widescreenPatch = bytecodePatch(
         // Tail first so its getDecorView is a real instruction the head's
         // branches can target through an ExternalLabel.
         GameActivityOnCreateFingerprint.method.apply {
+            val paramRegisters = parameterTypes.sumOf {
+                if (it.toString() == "J" || it.toString() == "D") 2 else 1
+            } + 1
+            if (implementation!!.registerCount - paramRegisters < 3) {
+                throw PatchException("GameActivity.onCreate has insufficient local scratch registers")
+            }
             val superCall = requireFirstIndex {
                 it.opcode == Opcode.INVOKE_SUPER &&
                     it.refString() == "Lorg/andengine/ui/activity/SimpleBaseGameActivity;->onCreate(Landroid/os/Bundle;)V"
@@ -549,10 +558,11 @@ val widescreenPatch = bytecodePatch(
             run {
                 val instrs = implementation!!.instructions
                 val start = instrs.indices.firstOrNull { i ->
-                    instrs[i].refString() == "Lcom/dotgears/flappy/c;->H:Z" &&
+                    i + 1 < instrs.size &&
+                        instrs[i].refString() == "Lcom/dotgears/flappy/c;->H:Z" &&
                         instrs[i + 1].opcode == Opcode.IF_EQZ
                 } ?: throw PatchException("H-gated block not found in scene update")
-                if (instrs[start + 10].refString() != "Lcom/dotgears/flappy/c;->a(Lcom/dotgears/i;IIF)V") {
+                if (instrs.getOrNull(start + 10)?.refString() != "Lcom/dotgears/flappy/c;->a(Lcom/dotgears/i;IIF)V") {
                     throw PatchException("Unexpected H-gated block shape in scene update")
                 }
                 removeInstructions(start, 11)
@@ -571,7 +581,8 @@ val widescreenPatch = bytecodePatch(
             run {
                 val instrs = implementation!!.instructions
                 val start = instrs.indices.firstOrNull { i ->
-                    instrs[i].refString() == "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" &&
+                    i + 3 < instrs.size &&
+                        instrs[i].refString() == "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" &&
                         instrs[i + 1].refString() == "Lcom/dotgears/f;->a(F)V" &&
                         instrs[i + 2].refString() == "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" &&
                         instrs[i + 3].refString() == "Lcom/dotgears/f;->a(Lcom/dotgears/g;)V"
@@ -602,8 +613,8 @@ val widescreenPatch = bytecodePatch(
                     instrs[it].refString() == "Lcom/dotgears/flappy/c;->a(ZIF)V"
                 } ?: throw PatchException("a(ZIF) call not found in scene update")
                 // Call B (kept) must follow immediately: const/16 0xa + invoke c(II).
-                if ((instrs[aCall + 1] as? NarrowLiteralInstruction)?.narrowLiteral != 0xa ||
-                    instrs[aCall + 2].refString() != "Lcom/dotgears/flappy/c;->c(II)V"
+                if ((instrs.getOrNull(aCall + 1) as? NarrowLiteralInstruction)?.narrowLiteral != 0xa ||
+                    instrs.getOrNull(aCall + 2)?.refString() != "Lcom/dotgears/flappy/c;->c(II)V"
                 ) {
                     throw PatchException("Unexpected shape after a(ZIF) in scene update")
                 }
@@ -614,7 +625,8 @@ val widescreenPatch = bytecodePatch(
                 } ?: throw PatchException("Trigger invoke c(v12, ...) not found in scene update")
                 // Block start = iget-object P, three before the trigger; verify shape.
                 val blockStart = trigger - 3
-                if (instrs[blockStart].refString() != "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" ||
+                if (blockStart < 0 || trigger + 3 >= instrs.size ||
+                    instrs[blockStart].refString() != "Lcom/dotgears/flappy/c;->P:Lcom/dotgears/f;" ||
                     instrs[blockStart + 1].refString() != "Lcom/dotgears/f;->h:Z" ||
                     instrs[blockStart + 2].opcode != Opcode.IF_EQZ ||
                     (instrs[trigger + 1] as? NarrowLiteralInstruction)?.narrowLiteral != 0xa ||
@@ -630,6 +642,7 @@ val widescreenPatch = bytecodePatch(
 
                 // Repoint the K.h branch (two before call A, right after the
                 // iget-boolean K.h) at the landing instruction.
+                if (aCall < 2) throw PatchException("Unexpected K.h branch in scene update")
                 val outerBranch = getInstruction<BuilderInstruction21t>(aCall - 2)
                 if (outerBranch.opcode != Opcode.IF_EQZ) {
                     throw PatchException("Unexpected K.h branch in scene update")
@@ -704,7 +717,8 @@ val widescreenPatch = bytecodePatch(
         EUpdateFingerprint.method.apply {
             val call = requireFirstIndex { it.refString() == "Lcom/dotgears/p;->a(IIIIII)V" }
             val instrs = implementation!!.instructions
-            if (instrs[call - 9].refString() != "Lcom/dotgears/g;->D:Lcom/dotgears/g;" ||
+            if (call < 9 || call + 2 >= instrs.size ||
+                instrs[call - 9].refString() != "Lcom/dotgears/g;->D:Lcom/dotgears/g;" ||
                 instrs[call + 2].refString() != "Lcom/dotgears/g;->c(II)V"
             ) {
                 throw PatchException("Unexpected texture setup block shape in e.a(F)")
